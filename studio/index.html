@@ -66,7 +66,7 @@ dialog[open]{animation:roomEnter .46s cubic-bezier(.2,.78,.2,1) both}dialog[open
 .jarvis-orbit i{position:absolute;border:1px solid currentColor;border-radius:50%;inset:9px;box-shadow:0 0 14px #6ab2ed33}.jarvis-orbit i:nth-child(2){inset:0;border-style:dashed;animation:orbit 14s linear infinite}.jarvis-orbit i:nth-child(3){inset:19px;border-width:3px;border-color:#8dc2eb40 #8dc2eb #8dc2eb40 #8dc2eb;animation:orbit 10s linear infinite reverse}.jarvis-orbit strong{font-size:37px;font-weight:550;letter-spacing:-.06em}@keyframes orbit{to{rotate:1turn}}
 @media(max-width:680px){.jarvis-orbit{width:84px;height:84px}.jarvis-feature{padding:16px}.portrait-img{animation-name:portraitMobile}@keyframes portraitMobile{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){.motion-ready .reveal:not(.revealed){opacity:1;transform:none}}
-.initials{position:absolute;inset:12% 10% 17%;display:grid;place-items:center;font:italic 700 clamp(6rem,16vw,14rem)/1 Georgia,serif;letter-spacing:-.11em;padding-right:.1em;color:#edcc88;background:linear-gradient(145deg,#173243,#0c1821);border:1px solid #987a47;border-radius:48% 48% 4px 4px;box-shadow:inset 0 0 0 8px #182831,inset 0 0 0 9px #776648}</style></head>
+.dev-terminal{position:absolute;inset:16% 5% auto;transform:rotate(-2deg);border-radius:14px;border:1px solid #46585a;overflow:hidden;background:#101b21;color:#e5eeee;box-shadow:0 20px 45px #0004;font:clamp(12px,1.25vw,16px)/1.65 ui-monospace,monospace}.dev-terminal header{position:static;display:flex;align-items:center;gap:.65em;padding:10px 16px;color:#b1c6c6;background:#203139;border-bottom:1px solid #425658}.dev-terminal header i{width:8px;height:8px;border-radius:50%;background:#8de4b3}.dev-terminal pre{margin:0;min-height:10em;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;text-align:left}.dev-terminal code{color:#a5efd2;font:inherit}.dev-terminal code::after{content:'▍';color:#edca87;animation:dev-blink 1s step-end infinite}@keyframes dev-blink{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.dev-terminal code::after{animation:none}}</style></head>
 <body>
 <a href="#home" class="skip">Skip to portfolio</a>
 <nav aria-label="Primary navigation"><div class="wrap nav-inner"><button class="menu" id="menu" aria-expanded="false" aria-controls="navLinks">☰ Menu</button><div id="navLinks" class="nav-links"><a href="#home" aria-current="page">Home</a><button type="button" data-door="python">Python</button><button type="button" data-door="projects">Projects</button><button type="button" data-door="dsa">DSA &amp; DBMS</button><button type="button" data-door="web">Web development</button><a href="#story">My story</a><a href="#contact">Contact</a></div><div class="clock">Pune time <strong id="clock">—</strong><span>·</span><span class="date" id="date">—</span></div></div></nav>
@@ -75,7 +75,11 @@ dialog[open]{animation:roomEnter .46s cubic-bezier(.2,.78,.2,1) both}dialog[open
 <section id="home" class="hero" aria-labelledby="hero-title">
 <div class="wrap hero-body">
 <div class="hero-content"><p class="eyebrow">B.Sc. Computer Science student</p><h1 id="hero-title">Hi, I'm Aditya.<span>I am a</span></h1><div class="note-stage"><button class="notebook" type="button" id="nextRole" aria-label="Show next professional role"><span class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="role" class="role-text">Python Developer</span><span class="role-count" id="roleCount">01 / 04</span></button></div><div class="btn-row"><a class="btn primary" href="#contact">Let's connect <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="#works">Explore my work</a></div></div>
-<div class="portrait"><div id="portrait" class="initials" aria-hidden="true">AD</div><button type="button" class="ability" id="abilityOpen">My ability card</button></div>
+<div class="portrait"><section class="dev-terminal" aria-label="Animated JARVIS developer demo"><header><i aria-hidden="true"></i>jarvis.py · demo</header><pre aria-hidden="true"><code id="terminal-output">$ python jarvis.py
+&gt; Open my portfolio
+→ intent: open_website
+→ target: adi2503.github.io/studio/
+✓ Action resolved</code></pre></section><button type="button" class="ability" id="abilityOpen">My ability card</button></div>
 </div>
 <div class="hero-foot"><div class="wrap"><span>OPEN TO INTERNSHIP OPPORTUNITIES</span><span>BASED IN PUNE, INDIA</span><a href="#works">SCROLL TO EXPLORE ↓</a></div></div>
 </section>
@@ -131,5 +135,28 @@ if(!reduced && 'IntersectionObserver' in window){const revealTargets=[...documen
 const items=[...document.querySelectorAll('.timeline li')],year=document.getElementById('storyYear'),caption=document.getElementById('storyCaption');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>{const target=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0]?.target;if(!target)return;items.forEach(li=>li.classList.toggle('active',li===target));year.textContent=target.dataset.year;caption.textContent=target.dataset.caption},{rootMargin:'-25% 0px -35% 0px',threshold:[.1,.4,.7]});items.forEach(e=>io.observe(e))}
 document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);document.getElementById('contactStatus').textContent='Opening your email draft. Send it from your email app.';location.href='mailto:adityadeshmukh124790@gmail.com?subject='+encodeURIComponent('Portfolio inquiry from '+d.get('name'))+'&body='+encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('message'))});
 document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script><script>
+(() => {
+  const output = document.getElementById('terminal-output');
+  const transcript = output.textContent;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+  function start() {
+    clearTimeout(timer);
+    output.textContent = transcript;
+    if (motion.matches || document.hidden) return;
+    let count = 0;
+    function type() {
+      count = count >= transcript.length ? 1 : count + 1;
+      output.textContent = transcript.slice(0, count);
+      const delay = count === transcript.length ? 2800 : transcript[count - 1] === '\n' ? 320 : 36;
+      timer = setTimeout(type, delay);
+    }
+    type();
+  }
+  motion.addEventListener('change', start);
+  document.addEventListener('visibilitychange', start);
+  start();
 })();
 </script></body></html>
