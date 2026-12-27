@@ -66,7 +66,30 @@ dialog[open]{animation:roomEnter .46s cubic-bezier(.2,.78,.2,1) both}dialog[open
 .jarvis-orbit i{position:absolute;border:1px solid currentColor;border-radius:50%;inset:9px;box-shadow:0 0 14px #6ab2ed33}.jarvis-orbit i:nth-child(2){inset:0;border-style:dashed;animation:orbit 14s linear infinite}.jarvis-orbit i:nth-child(3){inset:19px;border-width:3px;border-color:#8dc2eb40 #8dc2eb #8dc2eb40 #8dc2eb;animation:orbit 10s linear infinite reverse}.jarvis-orbit strong{font-size:37px;font-weight:550;letter-spacing:-.06em}@keyframes orbit{to{rotate:1turn}}
 @media(max-width:680px){.jarvis-orbit{width:84px;height:84px}.jarvis-feature{padding:16px}.portrait-img{animation-name:portraitMobile}@keyframes portraitMobile{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){.motion-ready .reveal:not(.revealed){opacity:1;transform:none}}
-</style></head>
+</style><style>
+.hero{isolation:isolate;background:#100b0c;color:#fff}
+.hero-body{padding-top:clamp(90px,14vw,205px)}
+.hero-body::before{content:"PORTFOLIO";position:absolute;top:.03em;left:0;font:1000 clamp(40px,12.5vw,185px)/1 Impact,"Arial Black",sans-serif;letter-spacing:-.061em;color:#ec373d;pointer-events:none;animation:title-in .65s ease-out both}
+@keyframes title-in{from{opacity:0;transform:translateY(.15em)}}
+.hero-content,.portrait{position:relative;z-index:1}
+.hero .eyebrow,.hero-foot{color:#ffd754}
+.hero .btn:not(.primary){background:#211518;color:white}
+#works,#contact{background:linear-gradient(128deg,#42061b,#850825 64%,#53061c);color:#fff4eb}
+#works{padding:clamp(54px,8vw,110px) 0}
+#works h2,#contact h2{font:900 clamp(42px,7vw,105px)/.98 Impact,"Arial Black",sans-serif;letter-spacing:-.045em;text-transform:uppercase;color:#ffda40}
+.film-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,42px);margin:48px 0}
+.film-card{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2.6vw,38px);min-height:260px;border:2px solid #ffede3;border-radius:5px;background:#1a161b;color:#fff;text-decoration:none;box-shadow:6px 8px 0 #350c1b;transform:rotate(-2deg);transition:transform .2s}
+.film-card:nth-child(2){background:#ffd854;color:#241517;transform:rotate(2deg)}
+.film-card:nth-child(3){background:#ec5144;color:#220a10}
+.film-card strong{font:900 clamp(32px,3.6vw,62px)/1 Impact,"Arial Black",sans-serif;letter-spacing:-.04em}
+.film-card small{font:600 12px/1.4 monospace;text-transform:uppercase}
+.film-card:hover,.film-card:focus-visible{transform:rotate(0) translateY(-4px)}
+.gallery-nav{display:flex;flex-wrap:wrap;gap:10px}.gallery-nav button{background:#2a0d18;border:1px solid #cc8597;color:white;border-radius:30px;padding:10px 16px;cursor:pointer}
+#contact .contact-links a,#contact p{color:#ffede7}
+@media(max-width:720px){.film-grid{grid-template-columns:1fr;margin-inline:8px}.film-card{min-height:175px}.hero-body{padding-top:21vw}}
+@media(prefers-reduced-motion:reduce){.hero-body::before{animation:none}.film-card{transition:none}}
+</style>
+</head>
 <body>
 <a href="#home" class="skip">Skip to portfolio</a>
 <nav aria-label="Primary navigation"><div class="wrap nav-inner"><button class="menu" id="menu" aria-expanded="false" aria-controls="navLinks">☰ Menu</button><div id="navLinks" class="nav-links"><a href="#home" aria-current="page">Home</a><button type="button" data-door="python">Python</button><button type="button" data-door="projects">Projects</button><button type="button" data-door="dsa">DSA &amp; DBMS</button><button type="button" data-door="web">Web development</button><a href="#story">My story</a><a href="#contact">Contact</a></div><div class="clock">Pune time <strong id="clock">—</strong><span>·</span><span class="date" id="date">—</span></div></div></nav>
@@ -79,13 +102,7 @@ dialog[open]{animation:roomEnter .46s cubic-bezier(.2,.78,.2,1) both}dialog[open
 </div>
 <div class="hero-foot"><div class="wrap"><span>OPEN TO INTERNSHIP OPPORTUNITIES</span><span>BASED IN PUNE, INDIA</span><a href="#works">SCROLL TO EXPLORE ↓</a></div></div>
 </section>
-<section class="door-section" id="works" aria-labelledby="doors-title"><div class="wrap"><h2 class="door-heading" id="doors-title">Magic happens behind the doors.</h2><p class="door-sub">Open a door to explore my projects and the skills I’m learning.</p></div>
-<div class="door-room"><div class="door-wall">
-<button class="door door-1" type="button" data-door="python" aria-label="Open Python development door"><span class="arch"><span class="door-leaf"><span class="door-plaque">Python<span>Development</span></span><span class="knob"></span><span class="keyhole"></span></span></span><span class="door-caption">Click to enter</span></button>
-<button class="door door-2" type="button" data-door="projects" aria-label="Open projects door"><span class="arch"><span class="door-leaf"><span class="door-plaque">Projects</span><span class="knob"></span><span class="keyhole"></span></span></span><span class="door-caption">Click to enter</span></button>
-<button class="door door-3" type="button" data-door="dsa" aria-label="Open DSA and databases door"><span class="arch"><span class="door-leaf"><span class="door-plaque">DSA &amp;<span>Databases</span></span><span class="knob"></span><span class="keyhole"></span></span></span><span class="door-caption">Click to enter</span></button>
-<button class="door door-4" type="button" data-door="web" aria-label="Open web development door"><span class="arch"><span class="door-leaf"><span class="door-plaque">Web<span>Development</span></span><span class="knob"></span><span class="keyhole"></span></span></span><span class="door-caption">Click to enter</span></button>
-</div><div id="doorInfo" class="door-hover-info" aria-hidden="true"></div></div><div class="baseboard"></div><div class="floor"></div></section>
+<section class="door-section" id="works" aria-labelledby="doors-title"><div class="wrap"><h2 id="doors-title">Selected projects</h2><div class="film-grid"><article class="film-card"><small>Voice assistant</small><strong>JARVIS</strong><p>Opening my portfolio with a voice command.</p></article><a class="film-card" href="https://github.com/adi2503/Vadapav-Billing-System"><small>Python · Console</small><strong>Vadapav Billing System</strong><span>View source ↗</span></a><article class="film-card"><small>In development</small><strong>Event Management</strong><p>Registration, digital passes and event check-in.</p></article></div><div class="gallery-nav"><button type="button" data-door="python">Python</button><button type="button" data-door="projects">Project details</button><button type="button" data-door="dsa">DSA & databases</button><button type="button" data-door="web">Web development</button></div></div></section>
 <section class="story" id="story" aria-labelledby="story-title"><div class="wrap story-grid"><div class="story-left"><p class="eyebrow">My story</p><h2 id="story-title">Let's go back in time.</h2><div class="year-display" id="storyYear" aria-live="off">2026</div><div class="story-caption" id="storyCaption">01 / 04 • CURRENT DIRECTION</div></div><ol class="timeline">
 <li class="active" data-year="2026" data-caption="01 / 04 • CURRENT DIRECTION"><span class="phase">CURRENTLY</span><h3>Generative AI &amp; Software Engineering</h3><p class="sub">Building my technical foundations</p><p>Working toward practical AI applications through Python, LLMs, AI agents, DSA and software engineering.</p></li>
 <li data-year="2026" data-caption="02 / 04 • JARVIS PROJECT"><span class="phase">IN DEVELOPMENT</span><h3>JARVIS</h3><p class="sub">Personal AI assistant prototype</p><p>My single flagship project for college, real life and my future: a Python-powered personal AI assistant with voice interaction, with cross-device features in development.</p></li>
